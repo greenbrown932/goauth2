@@ -15,8 +15,16 @@ func webTxtHandler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	fmt.Println("Hello, World!")
 
-	http.HandleFunc("/web.txt", webTxtHandler)
+	//Log into keycloak methods
+	login := loginKeycloak()
+	if login {
+		fmt.Println("Logged in successfully")
+	} else {
+		fmt.Println("Failed to log in")
+	}
 
+	// Print user to web
+	http.HandleFunc("/web.txt", webTxtHandler)
 	fmt.Println("Server starting on :8080")
 	fmt.Println("Visit http://localhost:8080/web.txt to see logged in user")
 
@@ -26,4 +34,9 @@ func main() {
 func getUserFromKeycloakSession() string {
 
 	return "John Doe"
+}
+
+func loginKeycloak() bool {
+	log.Print("Logging into Keycloak...")
+	return true
 }
